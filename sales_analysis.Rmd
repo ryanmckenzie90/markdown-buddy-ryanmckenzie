@@ -1,0 +1,89 @@
+---
+title: "Retail Sales Analysis"
+author: "Ryan McKenzie"
+date: "2026-12-17"
+output: html_document
+---
+
+# AI Assistance Declaration
+
+I used Microsoft Copilot to assist with R Markdown structure, formatting, and documentation wording. I reviewed the content against my R script and synthetic dataset. All calculations were performed in R and verified by me. I am responsible for the accuracy and originality of this work.
+
+# Purpose
+
+This document explains the R script `sales_analysis.R`, which analyzes a synthetic retail sales dataset.
+
+The script calculates total revenue, summarizes revenue by product category, and creates a bar chart comparing category performance.
+
+# Inputs
+
+The script uses `sales_data.csv`, a synthetic dataset containing 10 retail sales records.
+
+The dataset includes four variables:
+
+- `Product`: Name of the product sold.
+- `Category`: Product category.
+- `Units_Sold`: Number of units sold.
+- `Unit_Price`: Price per unit.
+
+# Data Loading
+
+The following code imports the dataset into R.
+
+```{r load-data}
+sales <- read.csv("sales_data.csv")
+head(sales)
+```
+
+# Revenue Calculation
+
+Revenue is calculated by multiplying units sold by unit price.
+
+```{r calculate-revenue}
+sales$Revenue <- sales$Units_Sold * sales$Unit_Price
+total_revenue <- sum(sales$Revenue)
+print(total_revenue)
+```
+
+# Category Analysis
+
+Revenue is summarized by product category using the `aggregate()` function.
+
+```{r category-analysis}
+category_revenue <- aggregate(
+  Revenue ~ Category,
+  data = sales,
+  FUN = sum
+)
+
+print(category_revenue)
+```
+
+# Data Visualization
+
+The following bar chart compares revenue across product categories.
+
+```{r revenue-chart}
+barplot(
+  category_revenue$Revenue,
+  names.arg = category_revenue$Category,
+  main = "Revenue by Product Category",
+  xlab = "Product Category",
+  ylab = "Revenue ($)",
+  col = "steelblue"
+)
+```
+
+# Outputs
+
+The analysis produces:
+
+1. Total revenue across all transactions.
+2. A summary of revenue by product category.
+3. A bar chart comparing category revenue.
+
+# Conclusion
+
+This project demonstrates how basic R functions can be used to import, analyze, summarize, and visualize retail sales data.
+
+The use of synthetic data allows the analysis to be demonstrated without exposing real business or customer information.
